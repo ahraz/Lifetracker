@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#111827" />
+  <title>14 Day Reset</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">Phone-first reset system</p>
+        <h1>14 Day Reset</h1>
+      </div>
+      <div class="top-actions">
+        <button id="exportBtn" class="ghost">Export</button>
+        <label class="ghost file-label">
+          Import
+          <input id="importFile" type="file" accept="application/json" hidden />
+        </label>
+      </div>
+    </header>
+
+    <section class="hero card">
+      <div>
+        <p class="hero-kicker">Today’s line</p>
+        <h2 id="dailyLine">Today I will choose action over escape.</h2>
+        <p class="subtle">Less writing. More doing. Tap checkboxes, choose dropdowns, move on.</p>
+      </div>
+      <div class="hero-stats">
+        <div class="stat">
+          <span class="stat-label">Current day</span>
+          <strong id="currentDayBadge">Day 1</strong>
+        </div>
+        <div class="stat">
+          <span class="stat-label">Total score</span>
+          <strong id="totalScore">0</strong>
+        </div>
+        <div class="stat">
+          <span class="stat-label">Best streak</span>
+          <strong id="bestStreak">0</strong>
+        </div>
+      </div>
+    </section>
+
+    <nav class="tabs">
+      <button class="tab active" data-tab="today">Today</button>
+      <button class="tab" data-tab="dashboard">Dashboard</button>
+      <button class="tab" data-tab="rules">Rules</button>
+    </nav>
+
+    <main>
+      <section class="panel active" id="today">
+        <div class="card section-head compact">
+          <div>
+            <h3>Quick entry</h3>
+            <p class="subtle">Fill one day in under a minute.</p>
+          </div>
+          <div class="day-picker-wrap">
+            <label for="daySelect">Day</label>
+            <select id="daySelect"></select>
+          </div>
+        </div>
+
+        <div class="card form-card">
+          <div class="grid two">
+            <label>
+              <span>Date</span>
+              <input id="entryDate" type="date" />
+            </label>
+            <label>
+              <span>Energy</span>
+              <select id="energy">
+                <option value="">Choose</option>
+                <option>Low</option>
+                <option>Okay</option>
+                <option>Good</option>
+                <option>Strong</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="grid one">
+            <label>
+              <span>Main task</span>
+              <input id="mainTask" type="text" placeholder="One important thing" maxlength="80" />
+            </label>
+            <label>
+              <span>Body</span>
+              <select id="bodyTask">
+                <option value="">Choose</option>
+                <option>10 min walk</option>
+                <option>20 min walk</option>
+                <option>Stretching</option>
+                <option>Workout</option>
+                <option>Mobility</option>
+                <option>Rest day</option>
+              </select>
+            </label>
+            <label>
+              <span>Life task</span>
+              <select id="lifeTask">
+                <option value="">Choose</option>
+                <option>Clean room</option>
+                <option>Organize desk</option>
+                <option>Reply to important message</option>
+                <option>Money/admin task</option>
+                <option>Family task</option>
+                <option>Errand</option>
+              </select>
+            </label>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Checklist</h3>
+          <div class="checks" id="checklist"></div>
+        </div>
+
+        <div class="card notes-card">
+          <label>
+            <span>What messed me up?</span>
+            <select id="friction">
+              <option value="">Choose</option>
+              <option>Phone scrolling</option>
+              <option>Low energy</option>
+              <option>Poor sleep</option>
+              <option>Overthinking</option>
+              <option>Bad planning</option>
+              <option>Unexpected issue</option>
+              <option>Nothing major</option>
+            </select>
+          </label>
+          <label>
+            <span>Fix for tomorrow</span>
+            <select id="fixTomorrow">
+              <option value="">Choose</option>
+              <option>Keep phone away</option>
+              <option>Start earlier</option>
+              <option>Sleep earlier</option>
+              <option>Lower the task size</option>
+              <option>Do 5-minute start</option>
+              <option>Plan tonight</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="card save-row">
+          <div>
+            <p class="subtle">Auto-saves instantly on your device.</p>
+            <strong id="todayStatus">Day status: FIX</strong>
+          </div>
+          <button id="resetDayBtn" class="danger">Clear this day</button>
+        </div>
+      </section>
+
+      <section class="panel" id="dashboard">
+        <div class="card section-head">
+          <div>
+            <h3>Progress</h3>
+            <p class="subtle">Fast overview of your reset.</p>
+          </div>
+        </div>
+
+        <div class="stats-grid">
+          <div class="card stat-card"><span>Days completed</span><strong id="daysCompleted">0</strong></div>
+          <div class="card stat-card"><span>Average score</span><strong id="averageScore">0.0</strong></div>
+          <div class="card stat-card"><span>Win days</span><strong id="winDays">0</strong></div>
+          <div class="card stat-card"><span>Phone wins</span><strong id="phoneWins">0</strong></div>
+        </div>
+
+        <div class="card">
+          <h3>14-day board</h3>
+          <div id="dayCards" class="day-cards"></div>
+        </div>
+      </section>
+
+      <section class="panel" id="rules">
+        <div class="card section-head">
+          <div>
+            <h3>Non-negotiables</h3>
+            <p class="subtle">Short, editable, and always visible.</p>
+          </div>
+        </div>
+
+        <div class="card rule-list" id="ruleList"></div>
+
+        <div class="card">
+          <label>
+            <span>Add a rule</span>
+            <div class="add-rule-row">
+              <input id="newRule" type="text" maxlength="100" placeholder="Example: No phone in bed" />
+              <button id="addRuleBtn">Add</button>
+            </div>
+          </label>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
