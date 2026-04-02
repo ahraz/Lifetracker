@@ -1,32 +1,25 @@
-# 14 Day Reset Web App
+# Reset OS - Premium Static Web App
 
-This is a free static web app for GitHub Pages.
+## What it has
+- Premium mobile-friendly UI
+- Autosave using browser localStorage
+- Manual save button
+- Export backup (JSON)
+- Import backup (JSON restore)
+- Today screen with low-writing entry
+- Quick Log with 14-day table
+- Editable rules and anchor lines
+- Theme selector
+- Safe reset controls
 
-## What it does
-- phone-friendly reset tracker
-- saves progress in your browser on the hosted site
-- export/import backup
-- dashboard, rules, and daily quick entry
-
-## Publish it free on GitHub Pages
-1. Create a GitHub account if you do not already have one.
-2. Create a new public repository.
-3. Upload these files to the repository root:
-   - index.html
-   - styles.css
-   - app.js
-4. In GitHub, open the repo settings.
-5. Go to Pages.
-6. Under "Build and deployment", choose:
-   - Source: Deploy from a branch
-   - Branch: main
-   - Folder: /root
-7. Save.
-8. Wait a minute or two.
-9. GitHub will give you a live link.
-10. Open that link on your phone and add it to your Home Screen.
+## Host on GitHub Pages
+1. Create a GitHub repository.
+2. Upload `index.html`, `styles.css`, `app.js`, and `.nojekyll`.
+3. In repo Settings -> Pages, set source to `main` and `/root`.
+4. Open the Pages URL after deployment.
+5. On iPhone, open in Safari and add to Home Screen.
 
 ## Important
-- Progress is saved in browser storage for the hosted site.
-- If you clear browser website data, local progress can be erased.
-- Use Export sometimes for backup.
+- Use the hosted site, not local file opening.
+- Export a backup regularly.
+- Import restores your saved progress/settings.

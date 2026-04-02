@@ -3,202 +3,297 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#111827" />
-  <title>14 Day Reset</title>
+  <title>Reset OS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
   <div class="app-shell">
-    <header class="topbar">
-      <div>
-        <p class="eyebrow">Phone-first reset system</p>
-        <h1>14 Day Reset</h1>
-      </div>
-      <div class="top-actions">
-        <button id="exportBtn" class="ghost">Export</button>
-        <label class="ghost file-label">
-          Import
-          <input id="importFile" type="file" accept="application/json" hidden />
-        </label>
-      </div>
-    </header>
-
-    <section class="hero card">
-      <div>
-        <p class="hero-kicker">Today’s line</p>
-        <h2 id="dailyLine">Today I will choose action over escape.</h2>
-        <p class="subtle">Less writing. More doing. Tap checkboxes, choose dropdowns, move on.</p>
-      </div>
-      <div class="hero-stats">
-        <div class="stat">
-          <span class="stat-label">Current day</span>
-          <strong id="currentDayBadge">Day 1</strong>
-        </div>
-        <div class="stat">
-          <span class="stat-label">Total score</span>
-          <strong id="totalScore">0</strong>
-        </div>
-        <div class="stat">
-          <span class="stat-label">Best streak</span>
-          <strong id="bestStreak">0</strong>
+    <aside class="sidebar glass">
+      <div class="brand">
+        <div class="brand-mark">R</div>
+        <div>
+          <h1>Reset OS</h1>
+          <p>Discipline system</p>
         </div>
       </div>
-    </section>
 
-    <nav class="tabs">
-      <button class="tab active" data-tab="today">Today</button>
-      <button class="tab" data-tab="dashboard">Dashboard</button>
-      <button class="tab" data-tab="rules">Rules</button>
-    </nav>
+      <nav class="nav-list">
+        <button class="nav-item active" data-screen="dashboard">Dashboard</button>
+        <button class="nav-item" data-screen="today">Today</button>
+        <button class="nav-item" data-screen="quicklog">Quick Log</button>
+        <button class="nav-item" data-screen="rules">Rules</button>
+        <button class="nav-item" data-screen="settings">Settings</button>
+      </nav>
 
-    <main>
-      <section class="panel active" id="today">
-        <div class="card section-head compact">
-          <div>
-            <h3>Quick entry</h3>
-            <p class="subtle">Fill one day in under a minute.</p>
-          </div>
-          <div class="day-picker-wrap">
-            <label for="daySelect">Day</label>
-            <select id="daySelect"></select>
-          </div>
+      <div class="sidebar-footer">
+        <div class="save-status" id="saveStatus">Saved</div>
+        <div class="mini-stat">
+          <span>Streak</span>
+          <strong id="sidebarStreak">0 days</strong>
         </div>
+      </div>
+    </aside>
 
-        <div class="card form-card">
-          <div class="grid two">
-            <label>
-              <span>Date</span>
-              <input id="entryDate" type="date" />
-            </label>
-            <label>
-              <span>Energy</span>
-              <select id="energy">
-                <option value="">Choose</option>
-                <option>Low</option>
-                <option>Okay</option>
-                <option>Good</option>
-                <option>Strong</option>
-              </select>
-            </label>
-          </div>
-
-          <div class="grid one">
-            <label>
-              <span>Main task</span>
-              <input id="mainTask" type="text" placeholder="One important thing" maxlength="80" />
-            </label>
-            <label>
-              <span>Body</span>
-              <select id="bodyTask">
-                <option value="">Choose</option>
-                <option>10 min walk</option>
-                <option>20 min walk</option>
-                <option>Stretching</option>
-                <option>Workout</option>
-                <option>Mobility</option>
-                <option>Rest day</option>
-              </select>
-            </label>
-            <label>
-              <span>Life task</span>
-              <select id="lifeTask">
-                <option value="">Choose</option>
-                <option>Clean room</option>
-                <option>Organize desk</option>
-                <option>Reply to important message</option>
-                <option>Money/admin task</option>
-                <option>Family task</option>
-                <option>Errand</option>
-              </select>
-            </label>
-          </div>
+    <main class="main">
+      <header class="topbar glass">
+        <div>
+          <h2 id="screenTitle">Dashboard</h2>
+          <p id="screenSubtitle">Your reset, in one clean system.</p>
         </div>
-
-        <div class="card">
-          <h3>Checklist</h3>
-          <div class="checks" id="checklist"></div>
+        <div class="topbar-actions">
+          <button id="saveBtn" class="btn btn-secondary">Save now</button>
+          <button id="exportBtn" class="btn btn-primary">Export backup</button>
+          <label class="btn btn-ghost" for="importFile">Import backup</label>
+          <input type="file" id="importFile" accept="application/json" hidden>
         </div>
+      </header>
 
-        <div class="card notes-card">
-          <label>
-            <span>What messed me up?</span>
-            <select id="friction">
-              <option value="">Choose</option>
-              <option>Phone scrolling</option>
-              <option>Low energy</option>
-              <option>Poor sleep</option>
-              <option>Overthinking</option>
-              <option>Bad planning</option>
-              <option>Unexpected issue</option>
-              <option>Nothing major</option>
-            </select>
-          </label>
-          <label>
-            <span>Fix for tomorrow</span>
-            <select id="fixTomorrow">
-              <option value="">Choose</option>
-              <option>Keep phone away</option>
-              <option>Start earlier</option>
-              <option>Sleep earlier</option>
-              <option>Lower the task size</option>
-              <option>Do 5-minute start</option>
-              <option>Plan tonight</option>
-            </select>
-          </label>
-        </div>
-
-        <div class="card save-row">
-          <div>
-            <p class="subtle">Auto-saves instantly on your device.</p>
-            <strong id="todayStatus">Day status: FIX</strong>
-          </div>
-          <button id="resetDayBtn" class="danger">Clear this day</button>
-        </div>
-      </section>
-
-      <section class="panel" id="dashboard">
-        <div class="card section-head">
-          <div>
-            <h3>Progress</h3>
-            <p class="subtle">Fast overview of your reset.</p>
-          </div>
-        </div>
-
-        <div class="stats-grid">
-          <div class="card stat-card"><span>Days completed</span><strong id="daysCompleted">0</strong></div>
-          <div class="card stat-card"><span>Average score</span><strong id="averageScore">0.0</strong></div>
-          <div class="card stat-card"><span>Win days</span><strong id="winDays">0</strong></div>
-          <div class="card stat-card"><span>Phone wins</span><strong id="phoneWins">0</strong></div>
-        </div>
-
-        <div class="card">
-          <h3>14-day board</h3>
-          <div id="dayCards" class="day-cards"></div>
-        </div>
-      </section>
-
-      <section class="panel" id="rules">
-        <div class="card section-head">
-          <div>
-            <h3>Non-negotiables</h3>
-            <p class="subtle">Short, editable, and always visible.</p>
-          </div>
-        </div>
-
-        <div class="card rule-list" id="ruleList"></div>
-
-        <div class="card">
-          <label>
-            <span>Add a rule</span>
-            <div class="add-rule-row">
-              <input id="newRule" type="text" maxlength="100" placeholder="Example: No phone in bed" />
-              <button id="addRuleBtn">Add</button>
+      <section class="screen active" id="dashboard">
+        <div class="grid two">
+          <div class="card hero glass">
+            <div class="pill">14 Day Reset</div>
+            <h3 id="heroGreeting">Today you choose action over escape.</h3>
+            <p class="muted">Use Today for quick entry. Use Quick Log for full 14-day tracking. Everything autosaves.</p>
+            <div class="hero-actions">
+              <button class="btn btn-primary jump" data-screen="today">Open Today</button>
+              <button class="btn btn-secondary jump" data-screen="quicklog">Open Quick Log</button>
             </div>
-          </label>
+          </div>
+          <div class="card glass scorecard">
+            <div class="score-ring-wrap">
+              <div class="score-ring" id="scoreRing"><span id="scorePercent">0%</span></div>
+            </div>
+            <div>
+              <h3>Progress</h3>
+              <p class="muted">Average score across logged days</p>
+              <div class="stat-row"><span>Total score</span><strong id="totalScore">0</strong></div>
+              <div class="stat-row"><span>Average/day</span><strong id="avgScore">0.0</strong></div>
+              <div class="stat-row"><span>Strong days</span><strong id="goodDays">0</strong></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid three">
+          <div class="card glass stat-card">
+            <span class="label">Current streak</span>
+            <strong id="streakStat">0 days</strong>
+          </div>
+          <div class="card glass stat-card">
+            <span class="label">Best streak</span>
+            <strong id="bestStreak">0 days</strong>
+          </div>
+          <div class="card glass stat-card">
+            <span class="label">Last result</span>
+            <strong id="lastResult">No data</strong>
+          </div>
+        </div>
+
+        <div class="grid two">
+          <div class="card glass">
+            <div class="card-head">
+              <h3>Today at a glance</h3>
+              <span class="pill soft" id="todayDayBadge">Day 1</span>
+            </div>
+            <div class="checklist compact" id="todayMiniChecklist"></div>
+          </div>
+          <div class="card glass">
+            <div class="card-head">
+              <h3>Weekly focus</h3>
+              <span class="pill soft">Simple wins</span>
+            </div>
+            <ul class="clean-list">
+              <li>No phone first hour</li>
+              <li>Main task first</li>
+              <li>Move your body</li>
+              <li>Sleep on time</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="screen" id="today">
+        <div class="grid two">
+          <div class="card glass">
+            <div class="card-head">
+              <h3>Today Entry</h3>
+              <span class="pill" id="todayDatePill"></span>
+            </div>
+            <div class="form-grid">
+              <label>
+                <span>Day number</span>
+                <select id="todayDay"></select>
+              </label>
+              <label>
+                <span>Mode</span>
+                <select id="todayMode">
+                  <option>Locked in</option>
+                  <option>Normal</option>
+                  <option>Recovery</option>
+                </select>
+              </label>
+              <label class="full">
+                <span>Main task</span>
+                <input id="todayMainTask" type="text" maxlength="90" placeholder="One important thing" />
+              </label>
+              <label>
+                <span>Body</span>
+                <select id="todayBodyTask">
+                  <option>Walk</option>
+                  <option>Workout</option>
+                  <option>Stretch</option>
+                  <option>Rest</option>
+                </select>
+              </label>
+              <label>
+                <span>Life task</span>
+                <select id="todayLifeTask">
+                  <option>Clean room</option>
+                  <option>Organize desk</option>
+                  <option>Reply important message</option>
+                  <option>Plan tomorrow</option>
+                  <option>Pay / admin task</option>
+                </select>
+              </label>
+              <label class="full">
+                <span>Note</span>
+                <input id="todayNote" type="text" maxlength="120" placeholder="Optional short note" />
+              </label>
+            </div>
+          </div>
+
+          <div class="card glass">
+            <div class="card-head">
+              <h3>Tap checklist</h3>
+              <span class="pill soft">Low writing</span>
+            </div>
+            <div class="checklist" id="todayChecklist"></div>
+            <div class="today-footer">
+              <div class="today-score-box">
+                <span>Today score</span>
+                <strong id="todayScore">0 / 6</strong>
+              </div>
+              <div class="today-score-box">
+                <span>Result</span>
+                <strong id="todayResult">FIX</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="screen" id="quicklog">
+        <div class="card glass">
+          <div class="card-head">
+            <h3>14-Day Quick Log</h3>
+            <span class="pill soft">One row per day</span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Day</th>
+                  <th>Date</th>
+                  <th>Main task</th>
+                  <th>Body</th>
+                  <th>Life</th>
+                  <th>Phone</th>
+                  <th>Hard</th>
+                  <th>Task</th>
+                  <th>Body</th>
+                  <th>Reels</th>
+                  <th>Sleep</th>
+                  <th>Score</th>
+                </tr>
+              </thead>
+              <tbody id="logTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section class="screen" id="rules">
+        <div class="grid two">
+          <div class="card glass">
+            <div class="card-head">
+              <h3>Rules</h3>
+              <span class="pill soft">Editable</span>
+            </div>
+            <div id="rulesList" class="rules-list"></div>
+            <button id="addRuleBtn" class="btn btn-secondary block">Add rule</button>
+          </div>
+          <div class="card glass">
+            <div class="card-head">
+              <h3>Anchor lines</h3>
+              <span class="pill soft">Keep these strong</span>
+            </div>
+            <label>
+              <span>Morning line</span>
+              <input id="morningLine" type="text" maxlength="120" />
+            </label>
+            <label>
+              <span>Night line</span>
+              <input id="nightLine" type="text" maxlength="120" />
+            </label>
+            <label>
+              <span>Anti-scroll line</span>
+              <textarea id="antiScrollLine" rows="4" maxlength="180"></textarea>
+            </label>
+          </div>
+        </div>
+      </section>
+
+      <section class="screen" id="settings">
+        <div class="grid two">
+          <div class="card glass">
+            <div class="card-head">
+              <h3>App settings</h3>
+              <span class="pill soft">Safe controls</span>
+            </div>
+            <label>
+              <span>Your name</span>
+              <input id="userName" type="text" maxlength="40" placeholder="Your name" />
+            </label>
+            <label>
+              <span>Accent theme</span>
+              <select id="accentTheme">
+                <option value="blue">Midnight Blue</option>
+                <option value="emerald">Emerald</option>
+                <option value="violet">Violet</option>
+                <option value="crimson">Crimson</option>
+              </select>
+            </label>
+            <label>
+              <span>Reset length</span>
+              <select id="resetLength">
+                <option value="14">14 days</option>
+                <option value="21">21 days</option>
+                <option value="30">30 days</option>
+              </select>
+            </label>
+          </div>
+          <div class="card glass danger-zone">
+            <div class="card-head">
+              <h3>Safety</h3>
+              <span class="pill soft">Use carefully</span>
+            </div>
+            <p class="muted">Export a backup before resetting anything.</p>
+            <button id="resetTodayBtn" class="btn btn-secondary block">Clear today only</button>
+            <button id="resetAllBtn" class="btn btn-danger block">Reset all app data</button>
+          </div>
         </div>
       </section>
     </main>
   </div>
+
+  <template id="checkItemTemplate">
+    <button class="check-item" type="button">
+      <span class="check-icon"></span>
+      <span class="check-text"></span>
+    </button>
+  </template>
 
   <script src="app.js"></script>
 </body>
